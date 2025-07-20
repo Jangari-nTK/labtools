@@ -1,0 +1,21 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: ubuntu-template
+    password: "$6$h/IrcoLU/Gd/JG/x$rjeB0riUwsrncoSn7drFfBQ2dUfd/KSe4Kkmmr7pasPWVFuItilYYAN9lcFpJhGsL7U6ip5410XDOh9cI2UfZ0"
+    username: ubuntu
+  keyboard:
+    layout: us
+  locale: en_US.UTF-8
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - open-vm-tools
+  storage:
+    layout:
+      name: lvm
+  late-commands:
+    - curtin in-target --target=/target -- apt-get update
+    - curtin in-target --target=/target -- apt-get upgrade -y
