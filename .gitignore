@@ -1,3 +1,5 @@
 reset-esxi-password/defaults.json
 vcf-installer-cert-import/vcf-defaults.json
+
 packer-vmware-devtools/variables.json
+.venv/
